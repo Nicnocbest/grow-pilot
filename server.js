@@ -6,7 +6,7 @@ app.use(express.json());
 app.use(express.static("public"));
 
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbymfq2i9IFIHSZTB5E1FvMLVajgd00HbuhhmhyeRjCZxgiYxlx8tQZkl3t1wBrrrlCAyQ/exec";
+"https://script.google.com/macros/s/AKfycbxvG0aL7BhUWyjjV3Y_coQwKfLDwlEPnq3psu_srcZcKz1Hq3jc2LSn0tR_6_CA0JB2EQ/exec";
 
 /* CREATE ORDER */
 app.post("/order", async (req, res) => {
@@ -36,4 +36,5 @@ app.get("/orders", async (req, res) => {
 app.listen(3000, () =>
   console.log("http://localhost:3000")
 );
+
 
