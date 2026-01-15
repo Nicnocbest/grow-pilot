@@ -1,0 +1,135 @@
+* { box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0b0e24, #050714);
+  color: white;
+}
+
+.app { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 230px;
+  padding: 25px;
+  background: rgba(0,0,0,.6);
+}
+
+.logo { color: #4facfe; margin-bottom: 30px; }
+
+.nav {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: none;
+  background: none;
+  color: #aaa;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav.active {
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  color: black;
+}
+
+.content { flex: 1; padding: 40px; overflow-y: auto; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+.card {
+  max-width: 420px;
+  background: rgba(255,255,255,.06);
+  padding: 30px;
+  border-radius: 18px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  cursor: pointer;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,.08);
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.orders {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.order {
+  background: rgba(255,255,255,.08);
+  padding: 18px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  animation: fadeIn .25s ease;
+}
+
+.order.highlight {
+  box-shadow: 0 0 25px #00ff88;
+}
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.pending { background: orange; color: black; }
+.processing { background: #4facfe; color: black; }
+.done { background: #00ff88; color: black; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.hidden { display: none; }
+
+.modal-box {
+  background: #151933;
+  padding: 30px;
+  border-radius: 18px;
+  width: 420px;
+}
+
+.timeline div { opacity: .5; }
+.timeline .active { opacity: 1; }
+
+.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

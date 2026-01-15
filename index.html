@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>GrowPilot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">🚀 GrowPilot</h2>
+    <button class="nav active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="nav" data-tab="create">➕ Neue Bestellung</button>
+    <button class="nav" data-tab="orders">📦 Bestellungen</button>
+  </aside>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab active">
+      <h1>Übersicht</h1>
+      <div class="stats-grid">
+        <div class="stat-card">🟠 Aktiv<br><b id="statActive">0</b></div>
+        <div class="stat-card">🟢 Heute erledigt<br><b id="statDone">0</b></div>
+        <div class="stat-card">📦 Gesamt<br><b id="statTotal">0</b></div>
+      </div>
+    </section>
+
+    <!-- CREATE -->
+    <section id="create" class="tab">
+      <h1>Neue Bestellung</h1>
+      <div class="card">
+        <input id="username" placeholder="TikTok Username">
+        <select id="package">
+          <option value="">Paket wählen</option>
+          <option value="free">Free</option>
+          <option value="100">100 Follower</option>
+          <option value="500">500 Follower</option>
+        </select>
+        <button id="orderBtn">🚀 Bestellung starten</button>
+        <p id="statusText"></p>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="tab">
+      <h1>Bestellungen</h1>
+
+      <input id="search" placeholder="🔍 Username suchen">
+
+      <div class="filters">
+        <button onclick="setFilter('all')">Alle</button>
+        <button onclick="setFilter('active')">Aktiv</button>
+        <button onclick="setFilter('done')">Done</button>
+      </div>
+
+      <div id="orderList" class="orders"></div>
+      <div id="empty" class="empty hidden">🎉 Keine Bestellungen</div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+
+    <div class="timeline">
+      <div id="tl-created">✔ Bestellung erstellt</div>
+      <div id="tl-processing">⚙️ Automation läuft</div>
+      <div id="tl-done">✅ Done – check TikTok</div>
+    </div>
+
+    <h3>Activity Log</h3>
+    <div id="activity"></div>
+
+    <a id="tiktokLink" target="_blank" class="hidden">🔗 TikTok öffnen</a>
+    <button onclick="closeModal()">Schließen</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
